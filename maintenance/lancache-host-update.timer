@@ -1,0 +1,12 @@
+[Unit]
+Description=Install host updates daily at 00:15 America/New_York
+
+[Timer]
+OnCalendar=*-*-* 00:15:00 America/New_York
+AccuracySec=1min
+RandomizedDelaySec=0
+Persistent=false
+Unit=lancache-host-update.service
+
+[Install]
+WantedBy=timers.target

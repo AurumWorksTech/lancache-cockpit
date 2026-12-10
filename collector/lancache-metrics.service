@@ -1,0 +1,20 @@
+[Unit]
+Description=LANCache log collector for Cockpit
+After=local-fs.target lancache.service
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/libexec/lancache-cockpit/collector.py
+Environment=ACCESS_LOG=__PROJECT_DIR__/logs/access.log
+Environment=DATABASE=/var/lib/lancache-cockpit/cache_stats.sqlite3
+Environment=SNAPSHOT=/var/lib/lancache-cockpit/summary.json
+Environment=POLL_SECONDS=5
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0022
+ReadWritePaths=/var/lib/lancache-cockpit
+[Install]
+WantedBy=multi-user.target

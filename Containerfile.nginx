@@ -1,0 +1,14 @@
+FROM docker.io/library/rockylinux:10
+RUN dnf -y install nginx nginx-mod-stream ca-certificates findutils && dnf clean all
+COPY generated/nginx.conf /etc/nginx/nginx.conf
+# Rocky 10 uses nginx rather than Debian's www-data and a different module layout.
+RUN sed -i 's/^user www-data;/user nginx;/' /etc/nginx/nginx.conf \
+ && module="$(find /usr/lib64/nginx/modules /usr/lib/nginx/modules -name ngx_stream_module.so -print -quit 2>/dev/null)" \
+ && test -n "$module" \
+ && sed -i "s@^include '/etc/nginx/modules-enabled/\*.conf';@load_module $module;@" /etc/nginx/nginx.conf \
+ && mkdir -p /var/cache/nginx/cache /var/log/nginx \
+ && chown -R nginx:nginx /var/cache/nginx \
+ && nginx -t
+EXPOSE 80 443
+STOPSIGNAL SIGQUIT
+CMD ["nginx", "-g", "daemon off;"]

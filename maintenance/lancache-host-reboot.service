@@ -1,0 +1,8 @@
+[Unit]
+Description=Reboot LANCache at 01:00 Eastern only if required after package updates
+After=lancache-host-update.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/lancache-host-maintenance/reboot-if-needed.sh
+TimeoutStartSec=2min

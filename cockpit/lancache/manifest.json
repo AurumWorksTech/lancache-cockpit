@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "tools": {
+    "index": {
+      "label": "LANCache",
+      "order": 40
+    }
+  }
+}

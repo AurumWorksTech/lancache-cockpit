@@ -1,0 +1,21 @@
+[Unit]
+Description=LANCache nginx HTTP cache (Podman)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=lancache
+Image=localhost/lancache-nginx:el10
+PublishPort=__CACHE_BIND_IP__:80:80/tcp
+PublishPort=__CACHE_BIND_IP__:443:443/tcp
+Volume=lancache-cache:/var/cache/nginx
+Volume=__PROJECT_DIR__/logs:/var/log/nginx:Z
+NoNewPrivileges=true
+
+[Service]
+Restart=always
+RestartSec=5
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

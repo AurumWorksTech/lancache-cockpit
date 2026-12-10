@@ -1,0 +1,7 @@
+FROM docker.io/library/rockylinux:10
+RUN dnf -y install bind bind-utils && dnf clean all \
+ && mkdir -p /var/cache/bind && chown named:named /var/cache/bind
+COPY bind9/start.sh /usr/local/bin/start-bind.sh
+RUN chmod 0755 /usr/local/bin/start-bind.sh
+EXPOSE 53/tcp 53/udp
+CMD ["/usr/local/bin/start-bind.sh"]

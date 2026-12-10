@@ -1,0 +1,17 @@
+name: Offline tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -v
+      - run: bash -n deploy.sh install-cockpit.sh uninstall.sh install-auto-updates.sh disable-auto-updates.sh bind9/start.sh maintenance/*.sh
+      - run: python -m compileall -q collector scripts
+      - run: node --check cockpit/lancache/dashboard.js

@@ -1,0 +1,20 @@
+[Unit]
+Description=LANCache DNS interception (Podman)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=lancache-bind9
+Image=localhost/lancache-bind9:el10
+PublishPort=__DNS_BIND_IP__:53:53/tcp
+PublishPort=__DNS_BIND_IP__:53:53/udp
+EnvironmentFile=/etc/lancache-podman/dns.env
+NoNewPrivileges=true
+
+[Service]
+Restart=always
+RestartSec=5
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
